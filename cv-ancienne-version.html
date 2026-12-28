@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANIS TOOLS - CV PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:linear-gradient(145deg,#102b49,#050c19);
+color:white;
+font-family:Arial,sans-serif;
+padding:18px;
+}
+header{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+}
+.logo{
+background:linear-gradient(135deg,#00e5ff,#1760ff);
+border-radius:15px;
+padding:14px;
+font-size:25px;
+font-weight:bold;
+}
+h1{font-size:25px;color:#00e5ff}
+a{color:#00e5ff;text-decoration:none}
+.panel{
+background:#10243b;
+border:1px solid #28516e;
+border-radius:20px;
+padding:18px;
+margin:18px 0;
+}
+label{
+display:block;
+font-size:14px;
+margin-top:12px;
+color:#c4d9ec;
+}
+input,textarea,select,button{
+width:100%;
+padding:13px;
+margin:6px 0;
+border-radius:12px;
+font-size:16px;
+}
+input,textarea,select{
+background:#09182b;
+color:white;
+border:1px solid #31516c;
+}
+button{
+background:linear-gradient(135deg,#00e5ff,#1682ff);
+color:#041528;
+border:0;
+font-weight:bold;
+cursor:pointer;
+}
+#cv{
+--accent:#1760ff;
+background:white;
+color:#17263a;
+padding:24px;
+border-radius:12px;
+overflow-wrap:anywhere;
+}
+.cv-head{
+border-bottom:4px solid var(--accent);
+padding-bottom:18px;
+}
+#cv h2{
+color:var(--accent);
+font-size:28px;
+margin:0;
+}
+#cv h3{
+color:var(--accent);
+border-bottom:1px solid #ccd5df;
+padding-bottom:6px;
+}
+#cv p{white-space:pre-wrap;line-height:1.5}
+#photoPreview{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:50%;
+border:3px solid var(--accent);
+margin-bottom:12px;
+}
+#cv[hidden],#photoPreview[hidden]{display:none}
+#cv.modern{
+border-left:12px solid var(--accent);
+}
+#cv.classic .cv-head{
+text-align:center;
+}
+footer{
+text-align:center;
+color:#8faac5;
+font-size:12px;
+padding:20px;
+}
+@page{size:A4;margin:12mm}
+@media print{
+body{background:white;padding:0}
+header,.back,.panel,footer,.preview-title{
+display:none!important;
+}
+#cv{
+border-radius:0;
+padding:10px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">K</div>
+<div>
+<strong>KANIS TOOLS</strong><br>
+<small>CV Builder Pro</small>
+</div>
+</header>
+
+<a class="back" href="index.html">← Retour à l'accueil</a>
+
+<h1>Créer un CV professionnel</h1>
+
+<div class="panel">
+<h3>🎨 Personnalisation</h3>
+
+<label>Modèle de CV</label>
+<select id="modele">
+<option value="modern">Moderne</option>
+<option value="classic">Classique</option>
+</select>
+
+<label>Couleur du CV</label>
+<select id="couleur">
+<option value="#1760ff">Bleu électrique</option>
+<option value="#123d68">Bleu marine</option>
+<option value="#16805d">Vert</option>
+<option value="#7c3aed">Violet</option>
+<option value="#222222">Noir</option>
+<option value="#b45309">Orange</option>
+</select>
+
+<label>Photo de profil (facultative)</label>
+<input type="file" id="photo" accept="image/*">
+</div>
+
+<div class="panel">
+<h3>👤 Informations personnelles</h3>
+
+<label>Nom complet</label>
+<input id="nom" placeholder="Votre nom complet">
+
+<label>Profession</label>
+<input id="poste" placeholder="Votre profession">
+
+<label>Téléphone</label>
+<input id="tel" type="tel" placeholder="Votre numéro">
+
+<label>Email</label>
+<input id="email" type="email" placeholder="Votre email">
+
+<label>Ville</label>
+<input id="ville" placeholder="Votre ville">
+
+<label>Profil professionnel</label>
+<textarea id="profil" rows="3"></textarea>
+
+<label>Expériences professionnelles</label>
+<textarea id="exp" rows="4"></textarea>
+
+<label>Formations et diplômes</label>
+<textarea id="formation" rows="3"></textarea>
+
+<label>Compétences</label>
+<textarea id="competences" rows="3"></textarea>
+
+<button onclick="generer()">👁️ Générer mon CV</button>
+</div>
+
+<h2 class="preview-title">Aperçu du CV</h2>
+
+<div id="cv" hidden>
+<div class="cv-head">
+<img id="photoPreview" hidden>
+<h2 id="n"></h2>
+<p id="p"></p>
+<p id="contact"></p>
+</div>
+
+<section id="sprofil">
+<h3>Profil professionnel</h3>
+<p id="pr"></p>
+</section>
+
+<section id="sexp">
+<h3>Expériences</h3>
+<p id="ex"></p>
+</section>
+
+<section id="sformation">
+<h3>Formation</h3>
+<p id="fo"></p>
+</section>
+
+<section id="scompetences">
+<h3>Compétences</h3>
+<p id="co"></p>
+</section>
+</div>
+
+<div class="panel">
+<button onclick="imprimer()">📥 Enregistrer en PDF</button>
+</div>
+
+<footer>KANIS TOOLS • Digital Studio</footer>
+
+<script>
+const el=id=>document.getElementById(id);
+let photoURL="";
+
+el("photo").addEventListener("change",()=>{
+if(photoURL) URL.revokeObjectURL(photoURL);
+const fichier=el("photo").files[0];
+photoURL=fichier?URL.createObjectURL(fichier):"";
+});
+
+function val(id){
+return el(id).value.trim();
+}
+
+function remplir(id,texte){
+el(id).textContent=texte;
+}
+
+function generer(){
+if(!val("nom")){
+alert("Veuillez saisir votre nom.");
+el("nom").focus();
+return false;
+}
+
+remplir("n",val("nom"));
+remplir("p",val("poste"));
+remplir("contact",
+[val("tel"),val("email"),val("ville")]
+.filter(Boolean).join(" | "));
+
+const sections=[
+["profil","pr"],
+["exp","ex"],
+["formation","fo"],
+["competences","co"]
+];
+
+sections.forEach(([source,destination])=>{
+remplir(destination,val(source));
+el("s"+source).hidden=!val(source);
+});
+
+el("cv").style.setProperty("--accent",val("couleur"));
+el("cv").className=val("modele");
+
+if(photoURL){
+el("photoPreview").src=photoURL;
+el("photoPreview").hidden=false;
+}else{
+el("photoPreview").hidden=true;
+el("photoPreview").removeAttribute("src");
+}
+
+el("cv").hidden=false;
+el("cv").scrollIntoView({behavior:"smooth"});
+return true;
+}
+
+function imprimer(){
+if(generer()) window.print();
+}
+</script>
+
+</body>
+</html>

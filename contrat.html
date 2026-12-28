@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrat</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kanis-extra.css"></head><body><main><a class="no-print" href="index.html">← Accueil</a><h1>KANIS CONTRAT</h1><section><h2>Parties du contrat</h2><label>Type de contrat</label><input type="text" placeholder=""><label>Nom de la première partie</label><input type="text" placeholder=""><label>Téléphone et adresse</label><input type="text" placeholder=""><label>Nom de la deuxième partie</label><input type="text" placeholder=""><label>Téléphone et adresse de la deuxième partie</label><input type="text" placeholder=""></section><section><h2>Clauses</h2><label>Objet du contrat</label><textarea rows="4" placeholder=""></textarea><label>Date de début</label><input type="date" placeholder=""><label>Date de fin</label><input type="date" placeholder=""><label>Montant en FCFA</label><input type="number" placeholder=""><label>Obligations des parties</label><textarea rows="4" placeholder=""></textarea><label>Autres conditions</label><textarea rows="4" placeholder=""></textarea><label>Lieu et date de signature</label><input type="text" placeholder=""><p>Signature des deux parties :</p><br><br></section><button class="no-print" onclick="window.print()">Imprimer / Enregistrer PDF</button>
+<footer>KANIS TOOLS • Burkina Faso</footer>
+
+<section id="kt-panel">
+<h2>✍️ Signature manuscrite</h2>
+<p>Signe ici avec ton doigt.</p>
+<canvas id="signature"></canvas>
+<div class="kt-actions">
+<button type="button" onclick="clearSign()">🗑️ Effacer et recommencer</button>
+<button type="button" onclick="loadSign()">Utiliser ma signature enregistrée</button>
+</div>
+</section>
+<script src="signature.js"></script>
+<script src="profil.js"></script>
+</main><script></script></body></html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créateur CV - KANIS TOOLS</title>
+<style>
+*{box-sizing:border-box}
+body{background:#071426;color:white;font-family:Arial;padding:20px}
+h1{color:#00e5ff;text-align:center}
+input,textarea,button{
+width:100%;padding:14px;margin:7px 0;
+border-radius:10px;font-size:16px;
+}
+input,textarea{border:1px solid #00c8ff}
+button{background:#00c8ff;color:#071426;border:0;font-weight:bold}
+#cv{background:white;color:#18263a;padding:25px;margin-top:20px}
+#cv h2{color:#005c85}
+@media print{
+body{background:white;padding:0}
+#formulaire,h1,.retour{display:none}
+#cv{margin:0}
+}
+</style>
+</head>
+<body>
+<h1>📄 Créateur de CV</h1>
+<a class="retour" href="index.html" style="color:cyan">← Accueil</a>
+
+<div id="formulaire">
+<input id="nom" placeholder="Nom complet">
+<input id="poste" placeholder="Profession">
+<input id="tel" placeholder="Téléphone">
+<input id="email" placeholder="Adresse email">
+<input id="ville" placeholder="Ville">
+<textarea id="profil" placeholder="Profil professionnel"></textarea>
+<textarea id="exp" placeholder="Expériences"></textarea>
+<textarea id="formation" placeholder="Formations et diplômes"></textarea>
+<textarea id="competences" placeholder="Compétences"></textarea>
+<button onclick="generer()">Générer mon CV</button>
+<button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+</div>
+
+<div id="cv" hidden>
+<h2 id="n"></h2>
+<p id="p"></p>
+<p id="contact"></p>
+<hr>
+<h3>Profil</h3><p id="pr"></p>
+<h3>Expériences</h3><p id="ex"></p>
+<h3>Formation</h3><p id="fo"></p>
+<h3>Compétences</h3><p id="co"></p>
+</div>
+
+<script>
+function val(id){
+return document.getElementById(id).value;
+}
+function remplir(id,texte){
+document.getElementById(id).textContent=texte;
+}
+function generer(){
+remplir("n",val("nom"));
+remplir("p",val("poste"));
+remplir("contact",[val("tel"),val("email"),val("ville")].filter(Boolean).join(" | "));
+remplir("pr",val("profil"));
+remplir("ex",val("exp"));
+remplir("fo",val("formation"));
+remplir("co",val("competences"));
+document.getElementById("cv").hidden=false;
+document.getElementById("cv").scrollIntoView();
+}
+</script>
+</body>
+</html>
+<style>
+body{
+max-width:800px;
+margin:auto;
+background:#071426;
+font-family:Arial,sans-serif;
+}
+#formulaire{
+background:#10243b;
+border:1px solid #254d6a;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+input,textarea{
+background:#09182b;
+color:white;
+border:1px solid #31516c;
+padding:15px;
+margin:8px 0;
+}
+input::placeholder,textarea::placeholder{
+color:#9cb2c9;
+}
+button{
+background:linear-gradient(135deg,#00e5ff,#1682ff);
+color:#041528;
+padding:16px;
+margin-top:12px;
+border-radius:12px;
+}
+#cv{
+background:white;
+color:#18263a;
+padding:30px;
+border-radius:12px;
+border-top:10px solid #087ab8;
+box-shadow:0 8px 30px #0005;
+}
+#cv[hidden]{display:none}
+#cv h2{
+font-size:30px;
+color:#123d68;
+margin:0;
+}
+#cv h3{
+color:#087ab8;
+border-bottom:2px solid #d5e5f1;
+padding-bottom:7px;
+margin-top:22px;
+}
+#cv p{white-space:pre-wrap;overflow-wrap:anywhere}
+.retour{
+display:inline-block;
+text-decoration:none;
+padding:10px 0;
+}
+@media print{
+body{background:white!important;padding:0!important}
+#formulaire,h1,.retour{display:none!important}
+#cv{box-shadow:none;border-radius:0;margin:0}
+}
+</style>

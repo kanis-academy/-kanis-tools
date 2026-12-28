@@ -1,0 +1,13 @@
+
+#kt-panel{background:#10243d;padding:16px;border-radius:16px;margin:16px 0}
+#kt-panel canvas{width:100%;height:180px;background:white;
+border:2px solid #22d3ee;border-radius:10px;touch-action:none}
+#kt-panel button{margin:8px 0}
+.kt-btn{display:block;background:#10243d;color:#22d3ee;
+padding:16px;border:1px solid #294660;border-radius:14px;
+margin:12px 0;text-decoration:none}
+@media print{
+.kt-actions{display:none!important}
+#kt-panel{background:white;color:black;border:1px solid #aaa}
+#kt-panel canvas{border:0}
+}

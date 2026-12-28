@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paramètres KANIS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kanis-extra.css">
+</head><body><main>
+<a href="index.html">← Accueil</a>
+<h1>⚙️ Paramètres</h1>
+<section>
+<h2>Mon profil professionnel</h2>
+<label>Nom complet</label><input id="nom">
+<label>Entreprise</label><input id="entreprise">
+<label>Téléphone</label><input id="telephone" type="tel">
+<label>Adresse</label><input id="adresse">
+<label>E-mail</label><input id="email" type="email">
+<button onclick="save()">Enregistrer les paramètres</button>
+<p id="message"></p>
+</section>
+<section>
+<h2>Ma signature</h2>
+<div id="kt-panel">
+<canvas id="signature"></canvas>
+<button onclick="clearSign()">Effacer la signature</button>
+<button onclick="saveSign()">Enregistrer ma signature</button>
+</div>
+</section>
+</main>
+<link rel="stylesheet" href="kanis-extra.css">
+<script src="signature.js"></script>
+<script>
+const fields=["nom","entreprise","telephone","adresse","email"];
+let data=JSON.parse(localStorage.getItem("kanisProfile")||"{}");
+fields.forEach(k=>document.getElementById(k).value=data[k]||"");
+function save(){
+let d={};
+fields.forEach(k=>d[k]=document.getElementById(k).value);
+localStorage.setItem("kanisProfile",JSON.stringify(d));
+document.getElementById("message").textContent="Paramètres enregistrés !";
+}
+function saveSign(){
+localStorage.setItem("kanisSignature",document.getElementById("signature").toDataURL());
+document.getElementById("message").textContent="Signature enregistrée !";
+}
+</script></body></html>

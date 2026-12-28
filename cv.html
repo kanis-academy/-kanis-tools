@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV professionnel</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kanis-extra.css"></head><body><main><a class="no-print" href="index.html">← Accueil</a><h1>KANIS CV PRO</h1><section><h2>Informations personnelles</h2><label>Nom complet</label><input type="text" placeholder="Votre nom"><label>Téléphone</label><input type="text" placeholder="+226"><label>E-mail</label><input type="text" placeholder="Votre adresse e-mail"><label>Adresse</label><input type="text" placeholder="Ville et pays"><label>Poste recherché</label><input type="text" placeholder="Exemple : Commercial"></section><section><h2>Profil professionnel</h2><label>Présentation</label><textarea rows="4" placeholder="Présentez votre profil"></textarea></section><section><h2>Parcours</h2><label>Expériences professionnelles</label><textarea rows="4" placeholder=""></textarea><label>Formation et diplômes</label><textarea rows="4" placeholder=""></textarea><label>Compétences</label><textarea rows="4" placeholder=""></textarea><label>Langues</label><textarea rows="4" placeholder=""></textarea><label>Centres d’intérêt</label><textarea rows="4" placeholder=""></textarea></section><button class="no-print" onclick="window.print()">Imprimer / Enregistrer PDF</button>
+<footer>KANIS TOOLS • Burkina Faso</footer>
+
+<section id="kt-panel">
+<h2>✍️ Signature manuscrite</h2>
+<p>Signe ici avec ton doigt.</p>
+<canvas id="signature"></canvas>
+<div class="kt-actions">
+<button type="button" onclick="clearSign()">🗑️ Effacer et recommencer</button>
+<button type="button" onclick="loadSign()">Utiliser ma signature enregistrée</button>
+</div>
+</section>
+<script src="signature.js"></script>
+<script src="profil.js"></script>
+</main><script></script></body></html>

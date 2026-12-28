@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lettre</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kanis-extra.css"></head><body><main><a class="no-print" href="index.html">← Accueil</a><h1>KANIS LETTRE PRO</h1><section><h2>Expéditeur</h2><label>Nom complet</label><input type="text" placeholder=""><label>Téléphone</label><input type="text" placeholder=""><label>Adresse</label><input type="text" placeholder=""></section><section><h2>Destinataire</h2><label>Entreprise ou organisme</label><input type="text" placeholder=""><label>Adresse du destinataire</label><input type="text" placeholder=""><label>Objet de la lettre</label><input type="text" placeholder=""><label>Date</label><input type="date" placeholder=""><label>Corps de la lettre</label><textarea rows="4" placeholder="Rédigez votre lettre"></textarea><label>Signature</label><input type="text" placeholder="Votre nom"></section><button class="no-print" onclick="window.print()">Imprimer / Enregistrer PDF</button>
+<footer>KANIS TOOLS • Burkina Faso</footer>
+
+<section id="kt-panel">
+<h2>✍️ Signature manuscrite</h2>
+<p>Signe ici avec ton doigt.</p>
+<canvas id="signature"></canvas>
+<div class="kt-actions">
+<button type="button" onclick="clearSign()">🗑️ Effacer et recommencer</button>
+<button type="button" onclick="loadSign()">Utiliser ma signature enregistrée</button>
+</div>
+</section>
+<script src="signature.js"></script>
+<script src="profil.js"></script>
+</main><script></script></body></html>

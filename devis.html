@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVIS</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kanis-extra.css"></head><body><main><a class="no-print" href="index.html">← Accueil</a><h1>KANIS DEVIS PRO</h1><section><h2>Entreprise</h2><label>Nom de l'entreprise</label><input type="text" placeholder=""><label>Téléphone</label><input type="text" placeholder=""><label>Adresse</label><input type="text" placeholder=""></section><section><h2>Client</h2><label>Nom du client</label><input type="text" placeholder=""><label>Téléphone du client</label><input type="text" placeholder=""><label>Adresse</label><input type="text" placeholder=""></section><section><h2>Informations</h2><label>Numéro</label><input id="numero"><label>Date</label><input type="date" id="date"><label>Date de validité</label><input type="date" placeholder=""></section><section><h2>Produits et prestations</h2><div id="items"></div><button class="no-print" onclick="add()">+ Ajouter une ligne</button><p class="total">Total : <span id="total">0 FCFA</span></p></section><section><h2>Conditions</h2><label>Observations et conditions</label><textarea rows="4" placeholder=""></textarea><label>Signature</label><input type="text" placeholder=""></section><button class="no-print" onclick="window.print()">Imprimer / Enregistrer PDF</button>
+<footer>KANIS TOOLS • Burkina Faso</footer>
+
+<section id="kt-panel">
+<h2>✍️ Signature manuscrite</h2>
+<p>Signe ici avec ton doigt.</p>
+<canvas id="signature"></canvas>
+<div class="kt-actions">
+<button type="button" onclick="clearSign()">🗑️ Effacer et recommencer</button>
+<button type="button" onclick="loadSign()">Utiliser ma signature enregistrée</button>
+</div>
+</section>
+<script src="signature.js"></script>
+<script src="profil.js"></script>
+</main><script>
+const zone=document.getElementById('items');
+const fmt=n=>n.toLocaleString('fr-FR');
+function add(){
+const d=document.createElement('div');
+d.className='ligne';
+d.innerHTML=`
+<label>Produit ou prestation</label>
+<input placeholder="Désignation">
+<label>Quantité</label>
+<input class="q" type="number" min="0" value="1">
+<label>Prix unitaire FCFA</label>
+<input class="p" type="number" min="0" value="0">
+<p class="sub"></p>
+<button class="no-print" onclick="this.parentElement.remove();calc()">Supprimer</button>`;
+zone.appendChild(d);
+d.addEventListener('input',calc);
+calc();
+}
+function calc(){
+let t=0;
+document.querySelectorAll('.ligne').forEach(d=>{
+let q=Math.max(0,Number(d.querySelector('.q').value)||0);
+let p=Math.max(0,Number(d.querySelector('.p').value)||0);
+let s=q*p;t+=s;
+d.querySelector('.sub').textContent='Sous-total : '+fmt(s)+' FCFA';
+});
+document.getElementById('total').textContent=fmt(t)+' FCFA';
+}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+document.getElementById('numero').value='DOC-'+Date.now();
+add();
+</script></body></html>
